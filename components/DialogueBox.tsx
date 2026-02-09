@@ -11,7 +11,7 @@ const DialogueBox: React.FC<DialogueBoxProps> = ({ children }: { children: React
         className="
           text-white-soft
           text-center
-          text-2xl
+          text-xl
           leading-relaxed
           break-words
           line-clamp-3

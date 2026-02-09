@@ -17,34 +17,12 @@ import { createClient, SupabaseClient } from '@supabase/supabase-js'
 // components
 import NavigationHeader from "@/components/NavigationHeader"
 import NewsPlayer from "@/components/NewsPlayer"
+import { LoadingSpinner } from "@/app/voice-player/components/LoadingSpinner"
+import { FullScreen } from "@/app/voice-player/components/FullScreen"
 
 // voices
 import { VOICES } from "@/app/lib/voices"
-
-type HatenaNews = {
-  title: string
-  description: string
-  url?: string
-  id: string
-  className?: string
-}
-
-type AudioLoadingState = {
-  [newsId: string]: 'idle' | 'loading' | 'ready' | 'error'
-}
-
-// Supabase types
-type NewsAudioCache = {
-  id: string
-  news_id: string
-  title: string
-  description: string
-  audio_url: string
-  speaker: string
-  created_at: string
-  updated_at: string
-}
-
+import { HatenaNews } from "./types/hatena"
 
 const MAX_NEWS_ITEMS = 3
 
@@ -282,7 +260,7 @@ export default function Page() {
     newsId: string,
     speaker: string
   ) => {
-    setAudioLoadingStates(prev => ({ ...prev, [newsId]: 'loading' }))
+    setAudioLoadingStates((prev: any) => ({ ...prev, [newsId]: 'loading' }))
 
     try {
       // First, check cache
@@ -296,7 +274,7 @@ export default function Page() {
       if (cachedAudioUrl) {
         console.log('Using cached audio for', newsId)
         setAudioUrls(prev => ({ ...prev, [newsId]: cachedAudioUrl }))
-        setAudioLoadingStates(prev => ({ ...prev, [newsId]: 'ready' }))
+        setAudioLoadingStates((prev: any) => ({ ...prev, [newsId]: 'ready' }))
         return
       }
 
@@ -330,10 +308,10 @@ export default function Page() {
       )
 
       setAudioUrls(prev => ({ ...prev, [newsId]: data.audioUrl }))
-      setAudioLoadingStates(prev => ({ ...prev, [newsId]: 'ready' }))
+      setAudioLoadingStates((prev: any) => ({ ...prev, [newsId]: 'ready' }))
     } catch (error) {
       console.error(`Error generating audio for ${newsId}:`, error)
-      setAudioLoadingStates(prev => ({ ...prev, [newsId]: 'error' }))
+      setAudioLoadingStates((prev: any) => ({ ...prev, [newsId]: 'error' }))
     }
   }, [checkAudioCache, storeAudioInCache])
 
@@ -628,18 +606,5 @@ export default function Page() {
   )
 }
 
-function FullScreen({ message, error }: { message: string; error?: boolean }) {
-  return (
-    <main className="h-screen flex items-center justify-center text-xl text-white bg-gradient-to-b from-[#00040a] via-[#003569] to-[#004E9A]">
-      <span className={error ? "text-red-300" : ""}>{message}</span>
-    </main>
-  )
-}
 
-function LoadingSpinner() {
-  return (
-    <div className="inline-block">
-      <div className="w-12 h-12 border-4 border-white/20 border-t-white rounded-full animate-spin" />
-    </div>
-  )
-}
+
